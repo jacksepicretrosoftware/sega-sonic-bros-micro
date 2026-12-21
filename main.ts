@@ -1,4 +1,4 @@
-// SEGASONIC BROS. v2.10 (1992 Sega System 32 32-Bit Arcade Audio | V1 + V2 Safe)
+// SEGASONIC BROS. v2.11 (1992 Sega System 32 Smooth Audio | V1 + V2 Safe)
 let state = "MENU" // "MENU" or "PLAY"
 let is2P = false
 let menuChoice = 1
@@ -23,55 +23,48 @@ function sfxBeep(freq: number, ms: number) {
 }
 
 function sfxRing() {
-    // Crisp 32-bit arcade stereo ring shimmer!
-    music.playTone(988, 35)
-    music.playTone(1319, 35)
-    music.playTone(1568, 35)
-    music.playTone(2093, 90)
+    music.playTone(988, 40)
+    music.playTone(1319, 40)
+    music.playTone(1568, 40)
+    music.playTone(2093, 95)
 }
 
 function sfxEmerald() {
-    // Fast 32-bit System 32 PCM fanfare
     let notes = [523, 659, 784, 1046, 1319, 1568, 2093]
     for (let n of notes) {
-        music.playTone(n, 35)
+        music.playTone(n, 40)
     }
 }
 
-// 1992 Sega System 32 PCM-Style Choir "SE-GA!" Chant
+// Smooth, Zero-Glitch 1992 Sega "SE-GA!" Chant (18ms full-wave slices!)
 function speakSega() {
-    // "SE-" (Shimmering 32-bit dual-chorus E5 major chord + "E" formant)
-    for (let i = 0; i < 12; i++) {
-        music.playTone(659, 5)   // E5
-        music.playTone(663, 5)   // 32-bit PCM chorus detune
-        music.playTone(784, 5)   // G5
-        music.playTone(1840, 5)  // "E" vowel formant
-        music.playTone(2637, 4)  // High PCM air shimmer
+    // "SE-" (Smooth E5 + G5 + "E" formant)
+    for (let i = 0; i < 4; i++) {
+        music.playTone(659, 18)   // E5
+        music.playTone(784, 18)   // G5
+        music.playTone(1840, 16)  // "E" vowel formant
     }
-    basic.pause(25)
-    // "-GA!" (Full C5 major chorus + "A" formant + natural vocal falloff)
-    for (let i = 0; i < 20; i++) {
-        let bend = Math.idiv(i, 4)
-        music.playTone(523 - bend, 5) // C5
-        music.playTone(659 - bend, 5) // E5
-        music.playTone(784 - bend, 5) // G5
-        music.playTone(1090, 5)       // "A" vowel formant
-        music.playTone(2093, 4)       // High PCM clarity
+    basic.pause(35)
+    // "-GA!" (Rich C5 + E5 + G5 major chord + "A" formant)
+    for (let i = 0; i < 6; i++) {
+        music.playTone(523, 18)   // C5
+        music.playTone(659, 18)   // E5
+        music.playTone(784, 18)   // G5
+        music.playTone(1090, 16)  // "A" vowel formant
     }
 }
 
-// 32-Bit Arcade "CHA-OS!" Shout
+// Smooth "CHA-OS!" Shout
 function speakChaos() {
-    for (let i = 0; i < 10; i++) {
-        music.playTone(330, 5)
-        music.playTone(730, 5)
-        music.playTone(1090, 5)
+    for (let i = 0; i < 3; i++) {
+        music.playTone(330, 18)
+        music.playTone(730, 18)
+        music.playTone(1090, 18)
     }
-    for (let i = 0; i < 14; i++) {
-        music.playTone(440, 5)
-        music.playTone(570, 5)
-        music.playTone(840, 5)
-        music.playTone(1760, 4)
+    for (let i = 0; i < 4; i++) {
+        music.playTone(440, 18)
+        music.playTone(570, 18)
+        music.playTone(840, 18)
     }
 }
 
@@ -253,7 +246,7 @@ function dropSkull() {
     }
 }
 
-// 1992 Sega System 32 "SE-GA!" Boot Splash
+// 1992 Sega System 32 Smooth "SE-GA!" Boot Splash
 speakSega()
 basic.showString("SEGA")
 basic.showString("SONIC BROS")

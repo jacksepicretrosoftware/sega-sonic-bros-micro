@@ -1,5 +1,5 @@
-// SEGASONIC BROS. v2.11 (1992 Sega System 32 Smooth Audio | V1 + V2 Safe)
-let state = "MENU" // "MENU" or "PLAY"
+// SEGASONIC BROS. v2.12 (1992 Sega System 32 Smooth Audio + Clean Score | V1 + V2 Safe)
+let state = "MENU" // "MENU", "PLAY", or "GAMEOVER"
 let is2P = false
 let menuChoice = 1
 
@@ -38,14 +38,12 @@ function sfxEmerald() {
 
 // Smooth, Zero-Glitch 1992 Sega "SE-GA!" Chant (18ms full-wave slices!)
 function speakSega() {
-    // "SE-" (Smooth E5 + G5 + "E" formant)
     for (let i = 0; i < 4; i++) {
         music.playTone(659, 18)   // E5
         music.playTone(784, 18)   // G5
         music.playTone(1840, 16)  // "E" vowel formant
     }
     basic.pause(35)
-    // "-GA!" (Rich C5 + E5 + G5 major chord + "A" formant)
     for (let i = 0; i < 6; i++) {
         music.playTone(523, 18)   // C5
         music.playTone(659, 18)   // E5
@@ -119,6 +117,7 @@ function spawnBlock() {
     bBL = mainColor
     bBR = trapColor
     if (getCell(bx, 0) != 0 || getCell(bx + 1, 0) != 0) {
+        state = "GAMEOVER" // Prevents drawBoard() from overwriting your score!
         sfxRumble(3)
         sfxBeep(196, 300)
         basic.showString("GAME OVER")
@@ -134,11 +133,12 @@ function startGame() {
     score = 0
     emeraldCharge = 0
     eggmanTimer = 0
-    spawnBlock()
     state = "PLAY"
+    spawnBlock()
 }
 
 function drawBoard() {
+    if (state != "PLAY") return
     basic.clearScreen()
     for (let y = 0; y < 5; y++) {
         for (let x = 0; x < 5; x++) {
@@ -309,7 +309,7 @@ basic.forever(function () {
             }
         }
 
-        if (!is2P) {
+        if (!is2P && state == "PLAY") {
             eggmanTimer++
             if (eggmanTimer >= 25) {
                 eggmanTimer = 0
@@ -317,7 +317,9 @@ basic.forever(function () {
             }
         }
 
-        drawBoard()
+        if (state == "PLAY") {
+            drawBoard()
+        }
         basic.pause(220)
     }
 })

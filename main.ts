@@ -1,11 +1,9 @@
-// SEGASONIC BROS. (1992 Location Test Demake + Rumble | V1 + V2 Safe)
+// SEGASONIC BROS. v2.00 (1992 Location Test + Formant "SE-GA!" Chant | V1 + V2 Safe)
 let state = "MENU" // "MENU" or "PLAY"
 let is2P = false
 let menuChoice = 1
 
-// 5x5 board stored as 25 numbers (0=Empty, 1=Blue, 2=Red, 3=Yellow, 4=Skull)
 let board: number[] = []
-// Active 2x2 Sonic block: top-left (bx, by) and 4 colors [tl, tr, bl, br]
 let bx = 1
 let by = 0
 let bTL = 1
@@ -36,17 +34,40 @@ function sfxEmerald() {
     music.playTone(1046, 180)
 }
 
+// Formant Vowel Synthesizer: Blends Pitch + F1 + F2 waves
+function speakVowel(pitch: number, f1: number, f2: number, ms: number) {
+    let cycles = Math.idiv(ms, 36)
+    for (let i = 0; i < cycles; i++) {
+        music.playTone(pitch, 12)
+        music.playTone(f1, 12)
+        music.playTone(f2, 12)
+    }
+}
+
+// Iconic 1990s Mega Drive "SE-GA!" Formant Choir Chant
+function speakSega() {
+    speakVowel(392, 530, 1840, 220)  // "SE-" (G4 + "E" vowel formant)
+    basic.pause(35)
+    speakVowel(330, 730, 1090, 340)  // "-GA!" (E4 + "A" vowel formant)
+}
+
+// Synthesized "CHA-OS!" Shout on Emerald Blast
+function speakChaos() {
+    speakVowel(280, 730, 1090, 110)  // "CHA-" ("A" formant)
+    speakVowel(340, 570, 840, 160)   // "-OS!" ("O" formant)
+}
+
 function sfxRumble(pulses: number) {
     for (let i = 0; i < pulses; i++) {
-        pins.digitalWritePin(DigitalPin.P1, 1) // External motor on Pin 1 (if wired)
-        music.playTone(65, 45) // Deep bass buzz that vibrates the micro:bit V2 casing!
+        pins.digitalWritePin(DigitalPin.P1, 1)
+        music.playTone(65, 45)
         pins.digitalWritePin(DigitalPin.P1, 0)
         basic.pause(25)
     }
 }
 
 function getCell(x: number, y: number): number {
-    if (x < 0 || x > 4 || y < 0 || y > 4) return -1 // Wall/Floor
+    if (x < 0 || x > 4 || y < 0 || y > 4) return -1
     return board[y * 5 + x]
 }
 
@@ -59,7 +80,6 @@ function setCell(x: number, y: number, val: number) {
 function showMenu() {
     basic.clearScreen()
     if (menuChoice == 1) {
-        // Classic 90s Arcade Cursor + "1P"
         basic.showLeds(`
             . . # . #
             # # # . #
@@ -68,7 +88,6 @@ function showMenu() {
             . # # # .
             `)
     } else {
-        // Classic 90s Arcade Cursor + "2P"
         basic.showLeds(`
             . # # . #
             # . # . #
@@ -83,12 +102,11 @@ function spawnBlock() {
     bx = 1
     by = 0
     let mainColor = randint(1, 3)
-    let trapColor = (mainColor % 3) + 1 // Always a different Sonic brother!
+    let trapColor = (mainColor % 3) + 1
     bTL = mainColor
     bTR = mainColor
     bBL = mainColor
     bBR = trapColor
-    // Game Over check if top spawn is blocked
     if (getCell(bx, 0) != 0 || getCell(bx + 1, 0) != 0) {
         sfxRumble(3)
         sfxBeep(196, 300)
@@ -114,13 +132,12 @@ function drawBoard() {
     for (let y = 0; y < 5; y++) {
         for (let x = 0; x < 5; x++) {
             let v = getCell(x, y)
-            if (v == 1) led.plotBrightness(x, y, 255) // Blue Sonic
-            else if (v == 2) led.plotBrightness(x, y, 90) // Red Sonic
-            else if (v == 3) led.plotBrightness(x, y, 25) // Yellow Sonic
-            else if (v == 4 && (tick % 2 == 0)) led.plotBrightness(x, y, 180) // Blinking Skull
+            if (v == 1) led.plotBrightness(x, y, 255)
+            else if (v == 2) led.plotBrightness(x, y, 90)
+            else if (v == 3) led.plotBrightness(x, y, 25)
+            else if (v == 4 && (tick % 2 == 0)) led.plotBrightness(x, y, 180)
         }
     }
-    // Draw falling 2x2 Sonic block
     let bColors = [bTL, bTR, bBL, bBR]
     let offsets = [[0, 0], [1, 0], [0, 1], [1, 1]]
     for (let i = 0; i < 4; i++) {
@@ -150,7 +167,6 @@ function applyGravity() {
     }
 }
 
-// SegaSonic Bros. Encircling Check: Clears any cell trapped by 1 matching Sonic color + walls!
 function checkEncircle() {
     let cleared = 0
     for (let y = 0; y < 5; y++) {
@@ -161,7 +177,7 @@ function checkEncircle() {
                 let ringColor = 0
                 let surrounded = true
                 for (let n of neighbors) {
-                    if (n == -1) continue // Walls/floor count as border!
+                    if (n == -1) continue
                     if (n == 0 || n == 4 || n == center) {
                         surrounded = false
                         break
@@ -181,14 +197,14 @@ function checkEncircle() {
     }
     if (cleared > 0) {
         sfxRing()
-        sfxRumble(cleared) // Rumble scales with how many Sonics you popped!
+        sfxRumble(cleared)
         score += cleared * 20
         emeraldCharge += cleared
-        if (is2P) radio.sendNumber(cleared) // Send Eggman Skulls to friend!
+        if (is2P) radio.sendNumber(cleared)
         applyGravity()
         if (emeraldCharge >= 4) {
-            // CHAOS EMERALD BLAST! Wipes out the bottom row with heavy rumble!
             emeraldCharge = 0
+            speakChaos() // Formant "CHA-OS!" shout!
             sfxEmerald()
             sfxRumble(4)
             basic.showIcon(IconNames.Diamond)
@@ -219,12 +235,12 @@ function dropSkull() {
     }
 }
 
-// 90s Arcade Boot Splash
-sfxEmerald()
+// 1990s Mega Drive "SE-GA!" Boot Splash
+speakSega()
+basic.showString("SEGA")
 basic.showString("SONIC BROS")
 showMenu()
 
-// Button A: Toggle 90s 1P/2P Cursor OR Rotate 2x2 Sonic Block Clockwise
 input.onButtonPressed(Button.A, function () {
     if (state == "MENU") {
         sfxBeep(523, 50)
@@ -241,7 +257,6 @@ input.onButtonPressed(Button.A, function () {
     }
 })
 
-// Button B: Start Game OR Hard-Drop 2x2 Block
 input.onButtonPressed(Button.B, function () {
     if (state == "MENU") {
         sfxRing()
@@ -257,7 +272,6 @@ input.onButtonPressed(Button.B, function () {
     }
 })
 
-// Receive Eggman Skulls from Friend in 2P Radio VS!
 radio.onReceivedNumber(function (receivedNumber) {
     if (state == "PLAY" && is2P) {
         for (let i = 0; i < receivedNumber; i++) {
@@ -266,11 +280,9 @@ radio.onReceivedNumber(function (receivedNumber) {
     }
 })
 
-// Main Gravity & Tilt Steering Loop
 basic.forever(function () {
     if (state == "PLAY") {
         tick++
-        // Tilt Left / Right steering
         let tiltX = input.acceleration(Dimension.X)
         if (tiltX < -250 && bx > 0 && getCell(bx - 1, by) == 0 && getCell(bx - 1, by + 1) == 0) {
             bx--
@@ -278,7 +290,6 @@ basic.forever(function () {
             bx++
         }
 
-        // Fall 1 step every 3 ticks
         if (tick % 3 == 0) {
             if (by < 3 && getCell(bx, by + 2) == 0 && getCell(bx + 1, by + 2) == 0) {
                 by++
@@ -287,7 +298,6 @@ basic.forever(function () {
             }
         }
 
-        // In 1P Mode, Dr. Eggman drops a blinking Skull every 25 ticks!
         if (!is2P) {
             eggmanTimer++
             if (eggmanTimer >= 25) {

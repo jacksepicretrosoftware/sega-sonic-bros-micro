@@ -23,25 +23,26 @@ To edit this repository in MakeCode.
 * for PXT/microbit
 <script src="https://makecode.com/gh-pages-embed.js"></script><script>makeCodeRender("{{ site.makecode.home_url }}", "{{ site.github.owner_name }}/{{ site.github.repository_name }}");</script>
 
+SEGASONIC BROS. (1992 ARCADE LOCATION TEST EDITION)
+SEGA DOES WHAT NINTENDON'T - NOW ON BBC MICRO:BIT (V1 & V2)!
 
-SEGASONIC BROS. (1992 LOCATION TEST DEMAKE)
+INSERT COIN / PRESS START!
+Before Sonic 2 hit the Mega Drive, Sega tested a lost 1992 arcade puzzler created by Bubble Bobble's Fukio Mitsuji. Now you can play the unreleased classic anywhere on a 25-pixel LED screen—complete with 1P Arcade Mode, 2P Link-Up Radio VS, Chaos Emerald blasts, and Rumble Pak-style vibration!
 
-A portable 5x5 LED demake of Sega's canceled 1992 arcade puzzle game for BBC micro:bit (V1 and V2) with 1P Arcade Mode, 2P Wireless Radio VS, Chaos Emerald blasts, and Rumble feedback.
+90S ARCADE CONTROLS
+Button A: Move the 1P / 2P title cursor, or rotate your 2x2 Sonic squad clockwise
+Button B: Press Start on the title screen, or slam-drop your 2x2 Sonic squad
+Tilt Left / Right: Motion-steer your falling Sonics across the 5 columns
 
-CONTROLS
-Button A: Toggle 1P / 2P on the 90s arcade menu, or rotate your 2x2 Sonic block clockwise in-game
-Button B: Confirm menu selection, or hard-drop your 2x2 Sonic block
-Tilt Left / Right: Steer your falling 2x2 Sonic block across the 5 columns
+HOW TO PLAY (1992 LOCATION TEST RULES)
+1. Meet the Brothers: Three Sonic Bros. drop in 2x2 squads, separated by LED power levels: Blue Sonic (Full Bright), Red Sonic (Medium), and Yellow Sonic (Dim).
+2. Surround and Zap: Unlike Tetris or Columns, you clear blocks by trapping different-colored Sonics (or blinking Eggman Skulls) inside a ring or corner border of ONE matching Sonic color. Walls and the floor count as borders!
+3. Chaos Emerald Blast: Pop 4 Sonics to summon a flashing Chaos Emerald that wipes out the entire bottom row in a blaze of glory!
+4. 1P vs. 2P Link Battle: In 1P Mode, Dr. Eggman drops blinking Skulls onto your board. In 2P Mode, every Sonic you clear fires Eggman Skulls straight onto your rival's micro:bit over 2.4GHz Radio (Channel 92)!
 
-HOW TO PLAY
-1. Three Sonic Brothers fall in 2x2 squads, shown by LED brightness: Blue Sonic (Bright), Red Sonic (Medium), and Yellow Sonic (Dim).
-2. Trap any Sonic or blinking Eggman Skull by surrounding it on all sides with one matching Sonic color (walls and the floor count as borders!).
-3. Every 4 clears charges a Chaos Emerald that blasts away the entire bottom row.
-4. In 1P Mode, Dr. Eggman drops blinking Skulls over time. In 2P Mode, every Sonic you clear sends Eggman Skulls to your friend's micro:bit over Radio (Group 92).
+CHIPTUNE SOUND & RUMBLE FEEDBACK
+micro:bit V2: Blast 90s ring chimes and feel the 65Hz bass rumble right through the built-in speaker.
+micro:bit V1: Hook up headphones or a buzzer to Pin 0 + GND for chiptunes, or clip a mini vibration motor to Pin 1 + GND for true arcade rumble!
 
-RUMBLE AND AUDIO
-V2 micro:bit: Plays chiptune sound effects and 65Hz bass rumble automatically through the built-in speaker.
-V1 micro:bit: Connect headphones or a piezo buzzer to Pin 0 and GND for audio, or wire a coin vibration motor to Pin 1 and GND for physical rumble.
-
-HOW TO INSTALL
-Open this repository in Microsoft MakeCode for micro:bit, click Download, and drag the .hex file onto your MICROBIT USB drive.
+HOW TO LOAD THE CARTRIDGE
+Open this repo in Microsoft MakeCode for micro:bit, click Download, and drop the .hex ROM file onto your MICROBIT USB drive.

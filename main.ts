@@ -1,4 +1,4 @@
-// SEGASONIC BROS. v2.00 (1992 Location Test + Formant "SE-GA!" Chant | V1 + V2 Safe)
+// SEGASONIC BROS. v2.10 (1992 Sega System 32 32-Bit Arcade Audio | V1 + V2 Safe)
 let state = "MENU" // "MENU" or "PLAY"
 let is2P = false
 let menuChoice = 1
@@ -23,38 +23,56 @@ function sfxBeep(freq: number, ms: number) {
 }
 
 function sfxRing() {
-    music.playTone(988, 60)
-    music.playTone(1319, 120)
+    // Crisp 32-bit arcade stereo ring shimmer!
+    music.playTone(988, 35)
+    music.playTone(1319, 35)
+    music.playTone(1568, 35)
+    music.playTone(2093, 90)
 }
 
 function sfxEmerald() {
-    music.playTone(523, 70)
-    music.playTone(659, 70)
-    music.playTone(784, 70)
-    music.playTone(1046, 180)
-}
-
-// Formant Vowel Synthesizer: Blends Pitch + F1 + F2 waves
-function speakVowel(pitch: number, f1: number, f2: number, ms: number) {
-    let cycles = Math.idiv(ms, 36)
-    for (let i = 0; i < cycles; i++) {
-        music.playTone(pitch, 12)
-        music.playTone(f1, 12)
-        music.playTone(f2, 12)
+    // Fast 32-bit System 32 PCM fanfare
+    let notes = [523, 659, 784, 1046, 1319, 1568, 2093]
+    for (let n of notes) {
+        music.playTone(n, 35)
     }
 }
 
-// Iconic 1990s Mega Drive "SE-GA!" Formant Choir Chant
+// 1992 Sega System 32 PCM-Style Choir "SE-GA!" Chant
 function speakSega() {
-    speakVowel(392, 530, 1840, 220)  // "SE-" (G4 + "E" vowel formant)
-    basic.pause(35)
-    speakVowel(330, 730, 1090, 340)  // "-GA!" (E4 + "A" vowel formant)
+    // "SE-" (Shimmering 32-bit dual-chorus E5 major chord + "E" formant)
+    for (let i = 0; i < 12; i++) {
+        music.playTone(659, 5)   // E5
+        music.playTone(663, 5)   // 32-bit PCM chorus detune
+        music.playTone(784, 5)   // G5
+        music.playTone(1840, 5)  // "E" vowel formant
+        music.playTone(2637, 4)  // High PCM air shimmer
+    }
+    basic.pause(25)
+    // "-GA!" (Full C5 major chorus + "A" formant + natural vocal falloff)
+    for (let i = 0; i < 20; i++) {
+        let bend = Math.idiv(i, 4)
+        music.playTone(523 - bend, 5) // C5
+        music.playTone(659 - bend, 5) // E5
+        music.playTone(784 - bend, 5) // G5
+        music.playTone(1090, 5)       // "A" vowel formant
+        music.playTone(2093, 4)       // High PCM clarity
+    }
 }
 
-// Synthesized "CHA-OS!" Shout on Emerald Blast
+// 32-Bit Arcade "CHA-OS!" Shout
 function speakChaos() {
-    speakVowel(280, 730, 1090, 110)  // "CHA-" ("A" formant)
-    speakVowel(340, 570, 840, 160)   // "-OS!" ("O" formant)
+    for (let i = 0; i < 10; i++) {
+        music.playTone(330, 5)
+        music.playTone(730, 5)
+        music.playTone(1090, 5)
+    }
+    for (let i = 0; i < 14; i++) {
+        music.playTone(440, 5)
+        music.playTone(570, 5)
+        music.playTone(840, 5)
+        music.playTone(1760, 4)
+    }
 }
 
 function sfxRumble(pulses: number) {
@@ -204,7 +222,7 @@ function checkEncircle() {
         applyGravity()
         if (emeraldCharge >= 4) {
             emeraldCharge = 0
-            speakChaos() // Formant "CHA-OS!" shout!
+            speakChaos()
             sfxEmerald()
             sfxRumble(4)
             basic.showIcon(IconNames.Diamond)
@@ -235,7 +253,7 @@ function dropSkull() {
     }
 }
 
-// 1990s Mega Drive "SE-GA!" Boot Splash
+// 1992 Sega System 32 "SE-GA!" Boot Splash
 speakSega()
 basic.showString("SEGA")
 basic.showString("SONIC BROS")
